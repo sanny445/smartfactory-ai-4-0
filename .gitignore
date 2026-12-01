@@ -1,0 +1,1 @@
+__pycache__/\n*.py[cod]\n.venv/\nvenv/\nmodelo_random_forest.joblib\n.streamlit/secrets.toml\n
