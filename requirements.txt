@@ -1,0 +1,1 @@
+streamlit\npandas\nscikit-learn\nucimlrepo\njoblib\nmatplotlib\n
