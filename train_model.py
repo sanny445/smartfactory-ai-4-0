@@ -17,12 +17,12 @@ MODEL_FILE = Path("modelo_random_forest.joblib")
 
 
 def _normalise(name):
-    """Normaliza nomes para tolerar diferenças de espaços e capitalização."""
-    return re.sub(r"[^a-z0-9]+", "", str(name).strip().lower())
+    """Ignora unidades entre colchetes, espaços e diferenças de capitalização."""
+    name = re.sub(r"\[[^]]*\]", "", str(name))
+    return re.sub(r"[^a-z0-9]+", "", name.strip().lower())
 
 
 def _resolve_columns(frame, wanted):
-    """Retorna os nomes reais das colunas correspondentes aos nomes esperados."""
     lookup = {_normalise(col): col for col in frame.columns}
     missing = [name for name in wanted if _normalise(name) not in lookup]
     if missing:
@@ -35,9 +35,6 @@ def _resolve_columns(frame, wanted):
 
 def train_and_save():
     ds = fetch_ucirepo(id=601)
-
-    # Usa a tabela original completa: em algumas respostas da API da UCI,
-    # a separação automática entre features/targets pode vir inconsistente.
     frame = ds.data.original.copy() if ds.data.original is not None else None
     if frame is None or frame.empty:
         features = ds.data.features
@@ -48,15 +45,12 @@ def train_and_save():
 
     feature_cols = _resolve_columns(frame, FEATURES)
     target_col = _resolve_columns(frame, [TARGET])[0]
-
     X = frame[feature_cols].copy()
     y = pd.to_numeric(frame[target_col], errors="coerce")
-
-    # Padroniza os nomes para manter a compatibilidade com a interface.
     X.columns = FEATURES
+
     for col in FEATURES:
         X[col] = pd.to_numeric(X[col], errors="coerce")
-
     valid = X.notna().all(axis=1) & y.notna()
     X, y = X.loc[valid], y.loc[valid].astype(int)
 
