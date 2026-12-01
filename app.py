@@ -3,7 +3,6 @@ from datetime import datetime
 import joblib
 import pandas as pd
 import streamlit as st
-import matplotlib.pyplot as plt
 from train_model import train_and_save
 
 st.set_page_config(page_title="SmartFactory AI 4.0", page_icon="🏭", layout="wide")
