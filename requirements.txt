@@ -1,1 +1,5 @@
-streamlit\npandas\nscikit-learn\nucimlrepo\njoblib\nmatplotlib\n
+streamlit
+pandas
+scikit-learn
+ucimlrepo
+joblib
